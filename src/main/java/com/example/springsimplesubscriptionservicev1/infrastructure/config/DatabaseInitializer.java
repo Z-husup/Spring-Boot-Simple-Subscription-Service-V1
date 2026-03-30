@@ -53,8 +53,8 @@ public class DatabaseInitializer {
                 return;
             }
 
-            ContentCreator f1Access = new ContentCreator("f1-access", "F1 Access", "Formula 1 analytics, team briefings, and race-end debriefs.", "https://images.unsplash.com/photo-1495831994000-48e16a89b9c0?w=800", 29.99);
-            ContentCreator blackpinkStudio = new ContentCreator("blackpink-studio", "BLACKPINK Studio", "K-pop rehearsals, choreography breakdowns, and studio diaries.", "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=800", 19.99);
+            ContentCreator f1Access = new ContentCreator("f1-access", "F1 Access", "Formula 1 analytics, team briefings, and race-end debriefs.", "https://images.unsplash.com/photo-1532958134021-1e8f5f497720?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 29.99);
+            ContentCreator blackpinkStudio = new ContentCreator("blackpink", "BLACKPINK", "K-pop rehearsals, choreography breakdowns, and studio diaries.", "https://images.unsplash.com/photo-1736860928537-d791e01485bf?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 19.99);
             ContentCreator lttDaily = new ContentCreator("ltt-daily", "LTT Daily", "Linus Tech Tips experiments, benchmarks, and PC builds.", "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800", 24.5);
 
             creatorRepository.save(f1Access);
