@@ -1,0 +1,70 @@
+package com.example.springsimplesubscriptionservicev1.infrastructure.config;
+
+import com.example.springsimplesubscriptionservicev1.domain.model.ContentCreator;
+import com.example.springsimplesubscriptionservicev1.domain.model.Post;
+import com.example.springsimplesubscriptionservicev1.domain.model.User;
+import com.example.springsimplesubscriptionservicev1.domain.repository.ContentCreatorRepository;
+import com.example.springsimplesubscriptionservicev1.domain.repository.PostRepository;
+import com.example.springsimplesubscriptionservicev1.domain.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.time.LocalDateTime;
+
+@Configuration
+public class DatabaseInitializer {
+
+    @Value("${security.users.admin.username:admin}")
+    private String adminUsername;
+
+    @Value("${security.users.client.username:client}")
+    private String clientUsername;
+
+    @Value("${security.users.admin.password:admin123}")
+    private String adminPassword;
+
+    @Value("${security.users.client.password:client123}")
+    private String clientPassword;
+
+    @Bean
+    public CommandLineRunner seedUsers(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        return args -> {
+            userRepository.findByEmail(adminUsername)
+                    .ifPresentOrElse(
+                            user -> user.changePasswordHash(passwordEncoder.encode(adminPassword)),
+                            () -> userRepository.save(new User(adminUsername, "Administrator", passwordEncoder.encode(adminPassword)))
+                    );
+
+            userRepository.findByEmail(clientUsername)
+                    .ifPresentOrElse(
+                            user -> user.changePasswordHash(passwordEncoder.encode(clientPassword)),
+                            () -> userRepository.save(new User(clientUsername, "Client", passwordEncoder.encode(clientPassword)))
+                    );
+        };
+    }
+
+    @Bean
+    public CommandLineRunner seedCreators(ContentCreatorRepository creatorRepository, PostRepository postRepository) {
+        return args -> {
+            if (!creatorRepository.findAll().isEmpty()) {
+                return;
+            }
+
+            ContentCreator f1Access = new ContentCreator("f1-access", "F1 Access", "Formula 1 analytics, team briefings, and race-end debriefs.", "https://images.unsplash.com/photo-1495831994000-48e16a89b9c0?w=800", 29.99);
+            ContentCreator blackpinkStudio = new ContentCreator("blackpink-studio", "BLACKPINK Studio", "K-pop rehearsals, choreography breakdowns, and studio diaries.", "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=800", 19.99);
+            ContentCreator lttDaily = new ContentCreator("ltt-daily", "LTT Daily", "Linus Tech Tips experiments, benchmarks, and PC builds.", "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800", 24.5);
+
+            creatorRepository.save(f1Access);
+            creatorRepository.save(blackpinkStudio);
+            creatorRepository.save(lttDaily);
+
+            postRepository.save(new Post(f1Access, "Strategy Notes from Imola", "Discover how teams adjust setups between sessions.", "Detailed telemetry analysis and driver briefings after the Emilia-Romagna GP.", LocalDateTime.now().minusDays(2)));
+            postRepository.save(new Post(f1Access, "Behind the Scenes of a Race Broadcast", "Mixer to mic to editing suite for race coverage.", "A long-form breakdown of how F1 cameras and commentators bring the drama live.", LocalDateTime.now().minusDays(4)));
+            postRepository.save(new Post(blackpinkStudio, "Choreography Remixes for YouTube Shorts", "Learn the quick «It’s Blackpink» routine for mobile creators.", "Step-by-step footwork, staging tips, and lighting notes.", LocalDateTime.now().minusDays(1)));
+            postRepository.save(new Post(lttDaily, "Threadripper vs. Intel Desktop Tower", "Hardware battle with benchmarks and cooling hacks.", "Linus covers why some creators still pick AMD for multi-camera editing.", LocalDateTime.now().minusDays(3)));
+        };
+    }
+}

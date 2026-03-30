@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subscriptions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/subscriptions.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg subscriptions-nav border-bottom">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold text-white" href="/client/creators">Creator Pass</a>
+        <div class="d-flex align-items-center gap-2">
+            <span id="subscriptionsUserBadge" class="badge user-pill">Loading...</span>
+            <a class="btn btn-outline-light btn-sm" href="/client/creators">Creators</a>
+            <a class="btn btn-outline-info btn-sm" href="/client/posts">Feed</a>
+            <a class="btn btn-outline-warning btn-sm" href="/client/profile">Profile</a>
+            <a class="btn btn-outline-danger btn-sm" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<header class="subscriptions-header py-3 px-4 border-bottom">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <h1 class="h5 mb-0">Your Active Subscriptions</h1>
+        <div id="subscriptionsStatus" class="small status-pill">Loading subscriptions...</div>
+    </div>
+</header>
+
+<main class="container-fluid px-4 py-4">
+    <div class="row g-4">
+        <div class="col-12 col-xl-8">
+            <div class="card subscriptions-panel border-0">
+                <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0">Creators you support</h2>
+                    <button id="refreshSubscriptionsBtn" class="btn btn-outline-dark btn-sm">Refresh</button>
+                </div>
+                <div class="card-body pt-2">
+                    <div id="subscriptionsList" class="list-group list-group-flush"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <aside class="card summary-panel border-0 sticky-xl-top" style="top: 1rem;">
+                <div class="card-body">
+                    <h2 class="h6 mb-3">Monthly commitment</h2>
+                    <div class="d-flex justify-content-between mb-2 text-secondary">
+                        <span>Total creators</span>
+                        <strong id="subscriptionsCount">0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 text-secondary">
+                        <span>Monthly spend</span>
+                        <strong id="subscriptionsTotal">$0.00</strong>
+                    </div>
+                    <hr>
+                    <p class="small text-secondary mb-0">Your subscriptions renew automatically every 30 days.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script src="/js/subscriptions.js"></script>
+</body>
+</html>
