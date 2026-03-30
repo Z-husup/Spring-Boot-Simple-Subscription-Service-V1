@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/me")
-@PreAuthorize("hasAnyRole('CLIENT','ADMIN')")
+@PreAuthorize("hasAnyRole('CLIENT','ADMIN','CREATOR')")
 public class CurrentUserController {
 
     private final GetUserByEmailUseCase getUserByEmailUseCase;

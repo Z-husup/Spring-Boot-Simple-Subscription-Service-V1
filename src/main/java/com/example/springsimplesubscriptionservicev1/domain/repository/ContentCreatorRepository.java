@@ -16,4 +16,6 @@ public interface ContentCreatorRepository {
     List<ContentCreator> findAll();
 
     List<ContentCreator> searchByName(String query);
+
+    Optional<ContentCreator> findByUserId(Long userId);
 }

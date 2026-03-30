@@ -36,6 +36,21 @@ public class PageController {
         return "posts";
     }
 
+    @GetMapping("/creator/dashboard")
+    public String creatorDashboard() {
+        return "creator-dashboard";
+    }
+
+    @GetMapping("/creator/register")
+    public String creatorRegister() {
+        return "creator-register";
+    }
+
+    @GetMapping("/creator/profile")
+    public String creatorProfile() {
+        return "creator-profile";
+    }
+
     @GetMapping("/client/profile")
     public String clientProfile() {
         return "profile";

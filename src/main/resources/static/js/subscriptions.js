@@ -18,7 +18,7 @@ function setStatus(message, kind = 'secondary') {
 }
 
 async function requestJson(url, options = {}) {
-  const res = await fetch(url, options);
+  const res = await fetch(url, { credentials: 'same-origin', ...options });
   const text = await res.text();
   if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
   return text ? JSON.parse(text) : null;

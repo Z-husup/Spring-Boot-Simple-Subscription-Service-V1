@@ -4,7 +4,9 @@ import com.example.springsimplesubscriptionservicev1.domain.repository.UserRepos
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -29,12 +31,14 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/register", "/error", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/", "/login", "/register", "/creator/register", "/api/v1/creator/register", "/error", "/css/**", "/js/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/client/**").hasAnyRole("CLIENT", "ADMIN")
+                        .requestMatchers("/client/**").hasAnyRole("CLIENT", "ADMIN", "CREATOR")
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/client/**").hasAnyRole("CLIENT", "ADMIN")
-                        .requestMatchers("/api/v1/me/**").hasAnyRole("CLIENT", "ADMIN")
+                        .requestMatchers("/api/v1/creator/**").hasRole("CREATOR")
+                        .requestMatchers("/creator/**").hasRole("CREATOR")
+                        .requestMatchers("/api/v1/client/**").hasAnyRole("CLIENT", "ADMIN", "CREATOR")
+                        .requestMatchers("/api/v1/me/**").hasAnyRole("CLIENT", "ADMIN", "CREATOR")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -44,6 +48,12 @@ public class SecurityConfig {
                                     .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
                             if (isAdmin) {
                                 response.sendRedirect("/admin/dashboard");
+                                return;
+                            }
+                            boolean isCreator = authentication.getAuthorities().stream()
+                                    .anyMatch(a -> "ROLE_CREATOR".equals(a.getAuthority()));
+                            if (isCreator) {
+                                response.sendRedirect("/creator/dashboard");
                                 return;
                             }
                             response.sendRedirect("/client/creators");
@@ -73,7 +83,7 @@ public class SecurityConfig {
             return userRepository.findByEmail(username)
                     .map(user -> User.withUsername(user.getEmail())
                             .password(user.getPasswordHash())
-                            .roles("CLIENT")
+                            .roles(user.getRole().name())
                             .build())
                     .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
         };
@@ -82,5 +92,10 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
+        return authenticationConfiguration.getAuthenticationManager();
     }
 }

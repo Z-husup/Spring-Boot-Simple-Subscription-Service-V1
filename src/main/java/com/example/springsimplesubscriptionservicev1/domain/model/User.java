@@ -20,17 +20,28 @@ public class User {
     private String name;
     private String passwordHash;
 
+    @Enumerated(EnumType.STRING)
+    private UserRole role = UserRole.CLIENT;
+
     public User(String email, String name, String passwordHash) {
+        this(email, name, passwordHash, UserRole.CLIENT);
+    }
+
+    public User(String email, String name, String passwordHash, UserRole role) {
         if (email == null || email.isBlank()) {
             throw new ValidationException("Email is required");
         }
         if (passwordHash == null || passwordHash.isBlank()) {
             throw new ValidationException("Password hash is required");
         }
+        if (role == null) {
+            throw new ValidationException("Role is required");
+        }
 
         this.email = email;
         this.name = name;
         this.passwordHash = passwordHash;
+        this.role = role;
     }
 
     public void changeName(String newName) {

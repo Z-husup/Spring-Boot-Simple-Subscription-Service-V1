@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creator Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/profile.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg profile-nav border-bottom">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold text-white" href="/creator/dashboard">Creator Studio</a>
+        <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-outline-light btn-sm" href="/creator/dashboard">Post Management</a>
+            <a class="btn btn-outline-light btn-sm" href="/creator/profile">Creator Account</a>
+            <a class="btn btn-outline-danger btn-sm" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="card profile-card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h2 class="h6 mb-0">Creator Account</h2>
+                </div>
+                <div class="card-body">
+                    <p class="text-secondary mb-4">Use this panel to keep your handle, bio, avatar, and pricing up to date for subscribers.</p>
+                    <form id="creatorProfileForm" class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Handle</label>
+                            <input id="creatorHandle" class="form-control" readonly>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Display Name</label>
+                            <input id="creatorDisplayName" class="form-control" required>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Monthly Price (USD)</label>
+                            <input type="number" id="creatorMonthlyPrice" step="0.01" min="0" class="form-control" required>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Avatar URL</label>
+                            <input id="creatorAvatarUrl" class="form-control">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Bio</label>
+                            <textarea id="creatorBio" rows="4" class="form-control"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-warning w-100">Save changes</button>
+                        </div>
+                    </form>
+                    <div id="creatorProfileStatus" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="/js/creator-profile.js"></script>
+</body>
+</html>

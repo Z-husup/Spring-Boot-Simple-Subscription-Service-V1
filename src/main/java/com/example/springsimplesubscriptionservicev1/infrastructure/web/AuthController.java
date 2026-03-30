@@ -1,5 +1,6 @@
 package com.example.springsimplesubscriptionservicev1.infrastructure.web;
 
+import com.example.springsimplesubscriptionservicev1.domain.model.UserRole;
 import com.example.springsimplesubscriptionservicev1.application.usecase.user.RegisterUserUseCase;
 import com.example.springsimplesubscriptionservicev1.domain.exception.DuplicateResourceException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -36,7 +37,7 @@ public class AuthController {
         }
 
         try {
-            registerUserUseCase.execute(email, name, passwordEncoder.encode(password));
+                registerUserUseCase.execute(email, name, passwordEncoder.encode(password), UserRole.CLIENT);
         } catch (DuplicateResourceException ex) {
             return "redirect:/register?error=email_exists";
         }

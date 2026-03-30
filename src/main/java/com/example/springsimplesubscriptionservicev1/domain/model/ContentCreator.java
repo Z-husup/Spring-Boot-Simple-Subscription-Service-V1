@@ -35,6 +35,10 @@ public class ContentCreator {
     @OneToMany(mappedBy = "creator", cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<Post> posts = new ArrayList<>();
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
+
     public ContentCreator(String handle, String displayName, String bio, String avatarUrl, double monthlyPrice) {
         if (handle == null || handle.isBlank()) {
             throw new ValidationException("Handle is required");
@@ -69,6 +73,10 @@ public class ContentCreator {
 
     public void addPost(Post post) {
         posts.add(post);
+    }
+
+    public void assignUser(User user) {
+        this.user = user;
     }
 
     public int getPostCount() {
